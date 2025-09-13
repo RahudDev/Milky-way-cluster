@@ -1,0 +1,12 @@
+.google-play-link {
+  margin-bottom: 0.01rem;
+  display: inline-block;
+  width: fit-content;
+}
+
+.google-play-badge {
+  width: 100px;   /* fixed width */
+  height: auto;   /* keep aspect ratio */
+  object-fit: contain;
+  display: block;
+}

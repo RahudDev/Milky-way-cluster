@@ -1,0 +1,265 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.magic-bg {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.particle-1 {
+  top: 80px;
+  left: 40px;
+  width: 8px;
+  height: 8px;
+  background: white;
+  animation: pulse 2s infinite;
+}
+
+.particle-2 {
+  top: 160px;
+  right: 80px;
+  width: 4px;
+  height: 4px;
+  background: #fbbf24;
+  animation: ping 1s infinite;
+}
+
+.particle-3 {
+  bottom: 128px;
+  left: 64px;
+  width: 12px;
+  height: 12px;
+  background: #60a5fa;
+  animation: bounce 1s infinite;
+}
+
+.particle-4 {
+  bottom: 80px;
+  right: 128px;
+  width: 8px;
+  height: 8px;
+  background: #f472b6;
+  animation: pulse 1.5s infinite;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2rem;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+}
+
+.gradient-text {
+  background: linear-gradient(45deg, #fbbf24, #ec4899, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.magic-input {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.magic-input:focus {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.25);
+  color: white;
+}
+
+.magic-input::placeholder {
+  color: #9ca3af;
+}
+
+.magic-btn {
+  background: linear-gradient(45deg, #8b5cf6, #ec4899);
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-weight: 600;
+  padding: 1rem 3rem;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.magic-btn:hover {
+  background: linear-gradient(45deg, #7c3aed, #db2777);
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+}
+
+.magic-btn:active {
+  transform: scale(0.98);
+}
+
+.magic-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.magic-btn:hover .btn-shine {
+  left: 100%;
+}
+
+.results-card {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.icon-bounce {
+  animation: bounce 2s infinite;
+}
+
+.icon-spin {
+  animation: spin 2s linear infinite;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.loading-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.loading-dot:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 2;
+}
+
+.title-hero {
+  font-size: clamp(3rem, 8vw, 6rem);
+}
+
+.subtitle-hero {
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+}
+
+.description-hero {
+  max-width: 600px;
+}
+
+
+@media (max-width: 768px) {
+  .result-design {
+    font-size: 1px;
+  }
+}
