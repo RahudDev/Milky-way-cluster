@@ -76,7 +76,13 @@ const VideoStatsPage: React.FC = () => {
         className="w-full p-2 bg-blue-600 btn-primary rounded hover:bg-blue-700"
         disabled={loading}
       >
-        {loading ? 'Fetching...' : 'Get Video Stats'}
+         {loading ? (
+    <>
+      Fetching <span className="dot-wave"><span></span><span></span><span></span></span>
+    </>
+  ) : (
+    "Get Video Stats"
+  )}
       </button>
 
       {error && <p className="text-red-500 mt-3">{error}</p>}

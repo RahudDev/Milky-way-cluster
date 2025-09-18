@@ -14,6 +14,7 @@ const ResetPassword = () => {
   const [validToken, setValidToken] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -35,6 +36,7 @@ const ResetPassword = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setLoading(true); // ✅ start loading
 
     if (password.length < 6) {
       return setError('Password must be at least 6 characters long.');
@@ -51,7 +53,9 @@ const ResetPassword = () => {
       setTimeout(() => navigate('/login'), 3000);
     } catch (err: any) {
       setError(err.response?.data?.message || 'Error resetting password.');
-    }
+    } finally {
+    setLoading(false); // ✅ stop loading
+  }
   };
 
   return (
@@ -99,7 +103,20 @@ const ResetPassword = () => {
             </span>
           </div>
 
-          <button type="submit" className="btn btn-primary w-100">Reset Password</button>
+          <button 
+  type="submit" 
+  className="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2"
+  disabled={loading} // disable while processing
+>
+  {loading ? (
+    <>
+      Sending <span className="dot-wave"><span></span><span></span><span></span></span>
+    </>
+  ) : (
+    "Reset Password"
+  )}
+</button>
+
         </form>
       )}
     </div>

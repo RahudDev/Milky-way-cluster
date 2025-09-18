@@ -181,9 +181,15 @@ const handleRedirectCheckout = (service: Service) => {
     return;
   }
 
-  // Redirect with window.href instead of navigate
-  window.location.href = `/checkout?product=${service.id}&qty=${quantity}`;
+  // Show loading
+  setLoading(true);
+
+  // Give the loading animation a moment before redirect
+  setTimeout(() => {
+    window.location.href = `/checkout?product=${service.id}&qty=${quantity}`;
+  }, 800); // adjust delay if needed
 };
+
 
 
 
@@ -381,8 +387,7 @@ const handleRedirectCheckout = (service: Service) => {
                       >
                         {loading ? (
                           <>
-                            <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                            Processing...
+                             Processing <span className="dot-wave-card"><span></span><span></span><span></span></span>
                           </>
                         ) : (
                           <>
@@ -665,6 +670,44 @@ const handleRedirectCheckout = (service: Service) => {
           transform: translateY(-2px);
           box-shadow: 0 6px 25px rgba(255, 71, 87, 0.6) !important;
         }
+
+        .dot-wave-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.dot-wave-card span {
+  width: 6px;
+  height: 6px;
+  background-color: #28a745;
+  border-radius: 50%;
+  animation: dotWave 1.2s infinite ease-in-out;
+}
+
+.dot-wave-card span:nth-child(1) {
+  animation-delay: 0s;
+}
+.dot-wave-card span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dot-wave-card span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dotWave {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+        
       `}</style>
     </div>
   );

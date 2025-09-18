@@ -171,6 +171,7 @@ if (loading) {
 
 const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
+  setLoading(true);
    
   
   if (!validateLink()) {
@@ -259,6 +260,8 @@ About: ${formData.aboutYourself}
   } catch (err) {
     console.error("❌ Error submitting affiliate form:", err);
     alert("Something went wrong.");
+  }finally {
+    setLoading(false);
   }
 };
 
@@ -446,9 +449,21 @@ About: ${formData.aboutYourself}
           </label>
         </div>
 
-        <button type="submit" className="btn btn-primary w-100">
-          {isNewUser ? "Sign Up & Apply" : "Apply Now"}
-        </button>
+       <button 
+  type="submit" 
+  className="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2"
+  disabled={loading}
+>
+  {loading ? (
+    <>
+      {isNewUser ? "Signing up & applying" : "Applying"} 
+      <span className="dot-wave"><span></span><span></span><span></span></span>
+    </>
+  ) : (
+    isNewUser ? "Sign Up & Apply" : "Apply Now"
+  )}
+</button>
+
       </form>
     </div>
   );

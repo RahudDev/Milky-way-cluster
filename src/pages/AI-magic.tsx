@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Sparkles, Wand2, Stars, Copy, Check } from "lucide-react";
 import "./AI-magic.css";
-import { openai_api_key } from "../config";
+export const openai_api_key = process.env.REACT_APP_OPENAI_KEY ;
 
 interface AIMagicGeneratorProps {
   platform: string;

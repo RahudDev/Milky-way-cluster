@@ -271,7 +271,9 @@ const Checkout: React.FC = () => {
             </>
           ) : (
             <>
-              <label className="form-label fw-medium">Share Channel/Username/App Url Or Video Url Here</label>
+              <label className="form-label fw-medium">
+                Share Channel/Username/App URL or Video URL Here <span className="text-danger">*</span>
+               </label>
               {targetLinks.map((link, index) => (
                 <div key={index} className="input-group mb-2">
                   <input
@@ -320,25 +322,38 @@ const Checkout: React.FC = () => {
 
         {warning && <div className="alert alert-warning">{warning}</div>}
 
-        <div className="d-flex flex-column gap-3">
-          <button
-            className="btn btn-primary btn-lg rounded-pill fw-bold"
-            onClick={() => handlePayment("paypal")}
-            disabled={loading || !isQtyValid || (!isWebProduct && !allLinksValid)}
-          >
-            {loading && paymentMethod === "paypal" ? "Processing..." : "PayPal or Debit/Credit Card"}
-          </button>
+       <div className="d-flex flex-column gap-3">
+  <button
+    className="btn btn-primary btn-lg rounded-pill fw-bold d-flex align-items-center justify-content-center gap-2"
+    onClick={() => handlePayment("paypal")}
+    disabled={loading || !isQtyValid || (!isWebProduct && !allLinksValid)}
+  >
+    {loading && paymentMethod === "paypal" ? (
+      <>
+        Processing <span className="dot-wave"><span></span><span></span><span></span></span>
+      </>
+    ) : (
+      "PayPal or Debit/Credit Card"
+    )}
+  </button>
 
-          <p className="text-center text-muted mb-0">OR</p>
+  <p className="text-center text-muted mb-0">OR</p>
 
-          <button
-            className="btn btn-dark btn-lg rounded-pill fw-bold"
-            onClick={() => handlePayment("crypto")}
-            disabled={loading || !isQtyValid || (!isWebProduct && !allLinksValid)}
-          >
-            {loading && paymentMethod === "crypto" ? "Processing..." : "Crypto"}
-          </button>
-        </div>
+  <button
+    className="btn btn-dark btn-lg rounded-pill fw-bold d-flex align-items-center justify-content-center gap-2"
+    onClick={() => handlePayment("crypto")}
+    disabled={loading || !isQtyValid || (!isWebProduct && !allLinksValid)}
+  >
+    {loading && paymentMethod === "crypto" ? (
+      <>
+        Processing <span className="dot-wave"><span></span><span></span><span></span></span>
+      </>
+    ) : (
+      "Crypto"
+    )}
+  </button> 
+   </div>
+
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 // File: AIImageGeneratorClient.tsx
 import React, { useState } from "react";
-import { openai_api_key } from "../config";
+import { openai_api_key } from "./AI-magic";
 
 const AIImageGeneratorClient: React.FC = () => {
   const [prompt, setPrompt] = useState("");

@@ -8,12 +8,14 @@ const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   
 
  const handleLogin = async (e: React.FormEvent) => {
   e.preventDefault();
   setError('');
+   setLoading(true); // ✅ start loader
 
   try {
     // Get user IP geolocation
@@ -86,7 +88,9 @@ const { country, flag } = await getCountryAndFlag();
     }
 
     setError(errorMsg);
-  }
+  }finally {
+      setLoading(false); // ✅ stop loader
+    }
 };
 
 
@@ -123,9 +127,20 @@ const { country, flag } = await getCountryAndFlag();
           />
         </div>
 
-        <button type="submit" className="btn btn-primary w-100">
-          Login
-        </button>
+      <button 
+  type="submit" 
+  className="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2"
+  disabled={loading} // disable button while logging in
+>
+  {loading ? (
+    <>
+      Logging in <span className="dot-wave"><span></span><span></span><span></span></span>
+      </>
+    ) : (
+     "Login"
+     )}
+    </button>
+
 
          <p className="text-center mt-3">
           <Link to="/forgot-password">Forgot Password?</Link>

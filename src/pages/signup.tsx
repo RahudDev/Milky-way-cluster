@@ -22,6 +22,7 @@ const SignUp: React.FC = () => {
   const [error, setError] = useState<string>("");
   const [success, setSuccess] = useState<string>("");
   const [flagUrl, setFlagUrl] = useState<string>("");
+  const [loading, setLoading] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
   const navigate = useNavigate();
@@ -61,6 +62,7 @@ const SignUp: React.FC = () => {
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
+    setLoading(true); // ✅ start loading
 
     if (!captchaToken) {
       setError("Please complete the captcha.");
@@ -134,7 +136,9 @@ const SignUp: React.FC = () => {
       } else {
         setError(errorMsg);
       }
-    }
+    } finally {
+    setLoading(false); // ✅ stop loading
+  }
   };
 
   return (
@@ -194,9 +198,20 @@ const SignUp: React.FC = () => {
           <Captcha onVerify={handleCaptchaVerify} />
         </div>
 
-        <button type="submit" className="btn btn-primary w-100">
-          Sign Up
-        </button>
+       <button 
+  type="submit" 
+  className="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2"
+  disabled={loading} // disable during signup
+  >
+  {loading ? (
+    <>
+      Signing up <span className="dot-wave"><span></span><span></span><span></span></span>
+    </>
+    ) : (
+      "Sign Up"
+     )}
+    </button>
+
 
         <p className="text-center mt-3">
           Already have an account? <Link to="/login">Login here</Link>

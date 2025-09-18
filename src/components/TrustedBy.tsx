@@ -1,4 +1,3 @@
-// components/TrustedBy.tsx
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { API } from '../App';
@@ -13,14 +12,12 @@ interface YouTubeUser {
 
 const TrustedBy: React.FC = () => {
   const [profiles, setProfiles] = useState<YouTubeUser[]>([]);
-  const [totalUsers, setTotalUsers] = useState<number>(0);
+  const [totalUsers, setTotalUsers] = useState<number | null>(null); // null = loading
 
   useEffect(() => {
     const fetchProfiles = async () => {
       try {
-        const response = await axios.get(`${API}/api/youtube/yt-profiles`); // your backend route
-
-        // response.data now has { totalUsers, profiles }
+        const response = await axios.get(`${API}/api/youtube/yt-profiles`);
         setProfiles(response.data.profiles);
         setTotalUsers(response.data.totalUsers);
       } catch (error) {
@@ -35,22 +32,30 @@ const TrustedBy: React.FC = () => {
     <div className="flex flex-col items-center my-6">
       <p className="text-gray-300 text-sm mb-2">
         Trusted by{' '}
-      <span className="font-semibold text-white">
-     <CountUp target={totalUsers} duration={500} /> total creators
-      </span>
+        <span className="font-semibold text-white">
+          {totalUsers === null ? (
+             <span className="dot-wave">
+           <span></span>
+            <span></span>
+               <span></span>
+               </span>
+          ) : (
+            <CountUp target={totalUsers} duration={500} />
+          )}{' '}
+          total creators
+        </span>
       </p>
       <div className="flex -space-x-4">
         {profiles.map((user, idx) => (
-  <div key={idx} className="relative group spherical-profile-container">
-    <img
-      src={user.image}
-      alt={user.username}
-      className="spherical-profile"
-    />
-    <span className="tooltip-text">{user.username}</span>
-  </div>
-))}
-
+          <div key={idx} className="relative group spherical-profile-container">
+            <img
+              src={user.image}
+              alt={user.username}
+              className="spherical-profile"
+            />
+            <span className="tooltip-text">{user.username}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -6,4 +6,10 @@ declare global {
     google: any;
     href: any;
   }
+
+  namespace NodeJS {
+    interface ProcessEnv {
+      OPENAI_KEY: string;
+    }
+  }
 }

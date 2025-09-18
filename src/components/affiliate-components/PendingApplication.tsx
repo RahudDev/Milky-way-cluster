@@ -69,7 +69,8 @@ useEffect(() => {
           </div>
 
           <h2 className="mt-4">Processing Your Application</h2>
-          <p className="">Hang tight! We’re reviewing your details 🚀</p>
+    <p className="">Hang tight! We’re reviewing your details 🚀</p>
+    <p className="text-danger fw-bold">⚠️ Please don’t refresh this page or close the tab.</p>
         </>
       ) : (
         <div className="congrats-animation">
